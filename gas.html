@@ -1,0 +1,640 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gas Leakage Detection System</title>
+
+<style>
+
+:root {
+    --navy: #0F172A;
+    --teal: #0D9488;
+    --light: #F8FAFC;
+    --white: #FFFFFF;
+    --grey: #334155;
+    --border: #CBD5E1;
+    --red: #DC2626;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    background: var(--light);
+    color: var(--grey);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+header h1 {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border: 2px solid var(--teal);
+    border-radius: 12px;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    background: var(--navy);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.tabs button {
+    background: var(--teal);
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.tabs button:hover {
+    background: #0F766E;
+}
+
+.tabs button.active {
+    background: white;
+    color: var(--navy);
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--teal);
+    border-radius: 12px;
+}
+
+h2 {
+    color: var(--navy);
+    border-left: 5px solid var(--teal);
+    padding-left: 12px;
+}
+
+p {
+    text-align: justify;
+}
+
+img {
+    display: block;
+    width: 300px;
+    max-width: 100%;
+    margin: 20px auto;
+    border: 3px solid var(--teal);
+    border-radius: 15px;
+}
+
+ul, ol {
+    padding: 20px 40px;
+    background: #F8FAFC;
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+}
+
+li {
+    margin: 8px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 15px;
+}
+
+th {
+    background: var(--navy);
+    color: white;
+}
+
+td, th {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background: #F0FDFA;
+}
+
+.warning {
+    background: #FEF2F2;
+    color: var(--red);
+    padding: 15px;
+    border: 2px solid var(--red);
+    border-radius: 10px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.navigation button {
+    background: var(--teal);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.navigation button:disabled {
+    background: #94A3B8;
+    cursor: not-allowed;
+}
+
+.footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    border-radius: 10px;
+}
+
+a {
+    color: var(--teal);
+    font-weight: bold;
+}
+
+@media(max-width:600px) {
+
+    body {
+        padding: 8px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .tabs button {
+        font-size: 12px;
+        padding: 9px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    td, th {
+        padding: 7px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Gas Leakage Detection System</h1>
+</header>
+
+<!-- TABS -->
+
+<div class="tabs">
+
+<button class="active" onclick="showPage(0)">🏠 Home</button>
+
+<button onclick="showPage(1)">📋 Information</button>
+
+<button onclick="showPage(2)">🔧 Components</button>
+
+<button onclick="showPage(3)">⚙️ Working</button>
+
+<button onclick="showPage(4)">⭐ Features</button>
+
+<button onclick="showPage(5)">🏭 Applications</button>
+
+<button onclick="showPage(6)">💡 Advantages</button>
+
+<button onclick="showPage(7)">⚠️ Safety</button>
+
+<button onclick="showPage(8)">❓ Viva</button>
+
+</div>
+
+
+<!-- PAGE 1 HOME -->
+
+<div class="page active">
+
+<section class="card">
+
+<h2>Welcome to Our Project</h2>
+
+<img src="gas-leakage.jpg" alt="Gas Leakage Detection System">
+
+<p>
+Welcome to the Gas Leakage Detection System website.
+This project is designed to detect gas leakage and provide
+an immediate warning using a gas sensor, Arduino, buzzer
+and LED.
+</p>
+
+<h2>Project Introduction</h2>
+
+<p>
+Gas leakage can cause serious accidents in homes, kitchens
+and industries. Our project aims to improve safety by
+continuously monitoring the surrounding air and providing
+an alert when gas is detected.
+</p>
+
+</section>
+
+</div>
+
+
+<!-- PAGE 2 INFORMATION -->
+
+<div class="page">
+
+<section class="card">
+
+<h2>Project Information</h2>
+
+<p><b>Project Name:</b> Gas Leakage Detection System</p>
+
+<p><b>Project Type:</b> Safety and Monitoring System</p>
+
+<p><b>Technology:</b> Arduino and Gas Sensor</p>
+
+<p><b>Main Sensor:</b> MQ-2 Gas Sensor</p>
+
+<p><b>Programming Language:</b> C/C++</p>
+
+<p><b>Purpose:</b> Detect gas leakage and provide an alert.</p>
+
+<h2>Objectives</h2>
+
+<ul>
+<li>Detect gas leakage quickly.</li>
+<li>Provide an alert when gas is detected.</li>
+<li>Improve safety in homes and workplaces.</li>
+<li>Reduce the risk of fire and accidents.</li>
+<li>Monitor sensor readings continuously.</li>
+</ul>
+
+</section>
+
+</div>
+
+
+<!-- PAGE 3 COMPONENTS -->
+
+<div class="page">
+
+<section class="card">
+
+<h2>Components Used</h2>
+
+<h3>Hardware Components</h3>
+
+<ol>
+<li>Arduino Uno</li>
+<li>MQ-2 Gas Sensor</li>
+<li>Buzzer</li>
+<li>LED</li>
+<li>Jumper Wires</li>
+<li>Breadboard</li>
+<li>Power Supply</li>
+</ol>
+
+<h3>Software Components</h3>
+
+<ul>
+<li>Arduino IDE</li>
+<li>C/C++ Programming</li>
+<li>HTML</li>
+<li>CSS</li>
+</ul>
+
+</section>
+
+</div>
+
+
+<!-- PAGE 4 WORKING -->
+
+<div class="page">
+
+<section class="card">
+
+<h2>Working Principle</h2>
+
+<p>
+The MQ-2 sensor detects certain combustible gases and smoke.
+It sends a signal to the Arduino according to the detected
+gas concentration.
+</p>
+
+<p>
+The Arduino continuously checks the sensor readings.
+When the reading crosses a configured threshold,
+the Arduino activates the buzzer and LED.
+</p>
+
+<h2>Working Steps</h2>
+
+<ol>
+<li>The gas sensor monitors the surrounding air.</li>
+<li>The sensor sends readings to Arduino.</li>
+<li>Arduino processes the readings.</li>
+<li>The readings are compared with a threshold.</li>
+<li>If the threshold is exceeded, the buzzer and LED activate.</li>
+<li>People receive a warning.</li>
+</ol>
+
+</section>
+
+</div>
+
+
+<!-- PAGE 5 FEATURES -->
+
+<div class="page">
+
+<section class="card">
+
+<h2>Project Features</h2>
+
+<table>
+
+<tr>
+<th>Sr. No.</th>
+<th>Feature</th>
+<th>Description</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Gas Detection</td>
+<td>Detects certain gases in the environment.</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Alarm System</td>
+<td>Activates the buzzer when the threshold is exceeded.</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Warning LED</td>
+<td>Provides a visual warning.</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Continuous Monitoring</td>
+<td>Checks sensor readings continuously.</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Arduino Control</td>
+<td>Processes readings and controls the alarm.</td>
+</tr>
+
+</table>
+
+</section>
+
+</div>
+
+
+<!-- PAGE 6 APPLICATIONS -->
+
+<div class="page">
+
+<section class="card">
+
+<h2>Applications</h2>
+
+<ul>
+<li>Homes and kitchens</li>
+<li>Gas storage areas</li>
+<li>Factories and industries</li>
+<li>Laboratories</li>
+<li>Restaurants</li>
+<li>Commercial buildings</li>
+</ul>
+
+</section>
+
+</div>
+
+
+<!-- PAGE 7 ADVANTAGES -->
+
+<div class="page">
+
+<section class="card">
+
+<h2>Advantages</h2>
+
+<ul>
+<li>Simple and easy to understand.</li>
+<li>Provides a local warning.</li>
+<li>Relatively low component cost.</li>
+<li>Can be expanded with additional modules.</li>
+<li>Useful as an educational safety project.</li>
+</ul>
+
+<h2>Future Scope</h2>
+
+<p>
+The project can be improved by adding an LCD display,
+GSM module, Wi-Fi connectivity or a mobile application.
+These additions could allow users to view sensor readings
+remotely and receive notifications when a threshold is exceeded.
+</p>
+
+</section>
+
+</div>
+
+
+<!-- PAGE 8 SAFETY -->
+
+<div class="page">
+
+<section class="card">
+
+<h2>Important Safety Warning</h2>
+
+<div class="warning">
+
+<h3>⚠ GAS LEAKAGE WARNING</h3>
+
+<p>
+This Arduino prototype is an educational project and should
+not replace a certified gas detector or alarm.
+</p>
+
+<p>If you suspect a real gas leak:</p>
+
+<ul>
+<li>Do not operate electrical switches.</li>
+<li>Do not create flames or sparks.</li>
+<li>Leave the affected area.</li>
+<li>Contact your gas supplier or emergency services
+from a safe location.</li>
+</ul>
+
+</div>
+
+</section>
+
+</div>
+
+
+<!-- PAGE 9 VIVA -->
+
+<div class="page">
+
+<section class="card">
+
+<h2>Project Viva Questions</h2>
+
+<ol>
+<li>Have you ever noticed or experienced a gas leakage at home?</li>
+
+<li>How concerned are you about gas leakage accidents?</li>
+
+<li>Do you know how to identify a gas leakage?</li>
+
+<li>What would you do first if you suspect a gas leakage?</li>
+
+<li>How often do you check your gas pipe and regulator?</li>
+
+<li>Do you think gas leakage can cause a serious accident?</li>
+
+<li>Do you currently have a gas leakage detection device at home?</li>
+
+<li>How useful would an automatic gas leakage detection system be?</li>
+
+<li>Which features would you prefer?</li>
+
+<li>How quickly should the system alert you?</li>
+</ol>
+
+<h2>Useful Links</h2>
+
+<p>
+<a href="https://www.arduino.cc" target="_blank">Visit Arduino</a>
+</p>
+
+<p>
+<a href="https://github.com" target="_blank">Visit GitHub</a>
+</p>
+
+</section>
+
+</div>
+
+
+<!-- PREVIOUS AND NEXT BUTTONS -->
+
+<div class="navigation">
+
+<button id="prevBtn" onclick="changePage(-1)">← Previous</button>
+
+<button id="nextBtn" onclick="changePage(1)">Next →</button>
+
+</div>
+
+
+<footer class="footer">
+
+Gas Leakage Detection System | HTML, CSS & JavaScript
+
+<br>
+
+Thank You!
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+let currentPage = 0;
+
+const pages = document.querySelectorAll(".page");
+
+const tabs = document.querySelectorAll(".tabs button");
+
+const prevBtn = document.getElementById("prevBtn");
+
+const nextBtn = document.getElementById("nextBtn");
+
+
+function showPage(index) {
+
+    if (index < 0 || index >= pages.length) return;
+
+    currentPage = index;
+
+    pages.forEach((page, i) => {
+
+        page.classList.toggle("active", i === index);
+
+    });
+
+    tabs.forEach((tab, i) => {
+
+        tab.classList.toggle("active", i === index);
+
+    });
+
+    prevBtn.disabled = index === 0;
+
+    nextBtn.disabled = index === pages.length - 1;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+function changePage(direction) {
+
+    showPage(currentPage + direction);
+
+}
+
+</script>
+
+</body>
+</html>
